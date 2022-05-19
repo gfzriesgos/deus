@@ -444,7 +444,9 @@ class TestSchemaMappingCoverage(unittest.TestCase):
         """
         this_file = __file__
         this_dir = os.path.dirname(this_file)
-        tax_mapping_dir = os.path.join(this_dir, "schema_mapping_data_tax")
+        tax_mapping_dir = os.path.join(
+            this_dir, "..", "schema_mapping_data_tax"
+        )
 
         tax_mapping_files = glob.glob(os.path.join(tax_mapping_dir, "*.json"))
         tax_mapping_data = []
@@ -506,7 +508,9 @@ class TestSchemaMappingCoverage(unittest.TestCase):
         """
         this_file = __file__
         this_dir = os.path.dirname(this_file)
-        tax_mapping_dir = os.path.join(this_dir, "schema_mapping_data_tax")
+        tax_mapping_dir = os.path.join(
+            this_dir, "..", "schema_mapping_data_tax"
+        )
 
         tax_mapping_files = glob.glob(os.path.join(tax_mapping_dir, "*.json"))
         tax_mapping_data = []
@@ -522,7 +526,7 @@ class TestSchemaMappingCoverage(unittest.TestCase):
             and x["target_schema"] == "Medina_2019"
         ][0]
 
-        ds_mapping_dir = os.path.join(this_dir, "schema_mapping_data_ds")
+        ds_mapping_dir = os.path.join(this_dir, "..", "schema_mapping_data_ds")
         ds_mapping_files = glob.glob(os.path.join(ds_mapping_dir, "*.json"))
         ds_mapping_data = []
 
@@ -552,7 +556,9 @@ class TestFullSchemaMapping(unittest.TestCase):
     def setUp(self):
         """Set up the tests with a real world schema mapping."""
         current_dir = os.path.dirname(__file__)
-        self.schema_mapper = tellus.create_schema_mapper(current_dir)
+        self.schema_mapper = tellus.create_schema_mapper(
+            os.path.join(current_dir, "..")
+        )
 
         path_expo_input = os.path.join(
             current_dir, "testinputs", "expo_valp_bayes_after_1_deus_run.json"

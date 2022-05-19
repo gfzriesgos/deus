@@ -4,6 +4,6 @@ __pycache__
 *~
 venv
 *.swp
-testoutputs
+tests/testoutputs
 *.swo
 profile_*.txt

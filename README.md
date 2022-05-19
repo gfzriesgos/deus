@@ -17,6 +17,7 @@ of the assetmaster script) and update the building and damage classes
 with given fragility functions and intensity values.
 
 ## Copyright & License
+
 Copyright © 2021 Helmholtz Centre Potsdam GFZ German Research Centre for Geosciences, Potsdam, Germany
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
@@ -29,7 +30,6 @@ Unless required by applicable law or agreed to in writing, software distributed 
 
 Deus was developed in the scope of the RIESGOS project:
 Multi-Risk Analysis and Information System Components for the Andes Region (https://www.riesgos.de/en)
-
 
 ## Documentation
 

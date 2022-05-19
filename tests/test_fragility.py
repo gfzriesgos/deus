@@ -15,19 +15,22 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
+import os
 import unittest
 
 import fragility
 
 
 class TestFragility(unittest.TestCase):
+    DIR = os.path.dirname(os.path.realpath(__file__))
+
     def test_read_schema_from_fragility_file(self):
         """
         Reads the schema from the fragility file.
         """
 
         fr_file = fragility.Fragility.from_file(
-            "./testinputs/fragility_sara.json"
+            os.path.join(self.DIR, "testinputs", "fragility_sara.json")
         )
         fr_provider = fr_file.to_fragility_provider()
 
@@ -36,7 +39,7 @@ class TestFragility(unittest.TestCase):
         self.assertEqual("SARA_v1.0", schema)
 
         fr_file2 = fragility.Fragility.from_file(
-            "./testinputs/fragility_suppasri.json"
+            os.path.join(self.DIR, "testinputs", "fragility_suppasri.json")
         )
         fr_provider2 = fr_file2.to_fragility_provider()
 

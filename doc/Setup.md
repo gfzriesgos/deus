@@ -22,7 +22,7 @@ pip install -r requirements.txt
 Now you should be able to run the tests:
 
 ```python
-python3 test_all.py
+python3 -m unittest discover
 ```
 
 All the tests should pass.
