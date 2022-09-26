@@ -63,7 +63,7 @@ class TestLowChange(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -118,7 +118,7 @@ class TestDeusCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -184,7 +184,7 @@ class TestDeusCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -240,7 +240,7 @@ class TestDeusCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -253,7 +253,7 @@ class TestDeusCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename2,
                 test_shakemap,
@@ -306,7 +306,7 @@ class TestDeusCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -362,7 +362,7 @@ class TestDeusCmdExecutionInEcuador(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -427,7 +427,7 @@ class TestVolcanoCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "volcanus.py",
+                os.path.join(current_dir, "..", "volcanus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_intensity,
@@ -502,7 +502,7 @@ class TestVolcanusAndThenDeus(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "volcanus.py",
+                os.path.join(current_dir, "..", "volcanus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_intensity,
@@ -526,7 +526,7 @@ class TestVolcanusAndThenDeus(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename2,
                 test_shakemap,

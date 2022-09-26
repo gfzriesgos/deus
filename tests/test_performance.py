@@ -65,7 +65,7 @@ class TestPerformance(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                "deus.py",
+                os.path.join(current_dir, "..", "deus.py"),
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,

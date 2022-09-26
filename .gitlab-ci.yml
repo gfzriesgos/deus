@@ -95,7 +95,7 @@ run_tests:
   script:
     - *install_gdal_and_requirements
     - pip3 install --cache-dir=.pip coverage codecov
-    - coverage run test_all.py
+    - coverage run -m unittest discover
     - codecov -t ${CODECOV_TOKEN}
 
 verify_json:
