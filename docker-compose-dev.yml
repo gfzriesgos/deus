@@ -1,0 +1,16 @@
+version: '3.3'
+
+services:
+  deus:
+    image: deus
+    container_name: deus
+    build:
+      context: .
+      dockerfile: metadata/Dockerfile
+    volumes:
+      - '.:/usr/share/git/deus'
+    entrypoint:
+      tail -f /dev/null
+    
+
+    
