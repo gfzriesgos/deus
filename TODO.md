@@ -19,13 +19,3 @@ different units for the intensities, depending on the taxonomy.
 
 It should be relativly easy to support grd files as inputs for intensity
 measurements.
-
-## Adding overall loss
-
-At the moment the handling of the different columns is a bit inconsistent.
-We update the expo column (containing data from older runs), but we write new 
-loss columns all the time (containing no data from older runs).
-
-So it would be meaningful starting to aggregate the overall loss over mulitiple
-runs.
-

@@ -1,27 +1,35 @@
 # Setup
 
 For deus we use python3 and a virtual environmoment.
+While you could use the venv module directly & install the dependencies
+from the `requirements.txt`, we suggest that you use the 
+`docker-compose-dev.yml` in order to develop the code.
 
+Build the docker image:
 ```shell
-python3 -m venv venv
-source venv/bin/activate
+docker-compose -f docker-compose-dev.yml build
 ```
 
-For working with geodata we also need gdal.
-On ubuntu you can install it using apt:
+Start the container:
 
 ```shell
-sudo apt-get install libgdal20
-
-
-Then you have to install the dependencies:
-```shell
-pip install -r requirements.txt
+docker-compose -f docker-compose-dev.yml up
 ```
 
-Now you should be able to run the tests:
+Notice: This command will block your terminal as long as the container
+runs. If you don't want that, you can add the `-d` flag at the end of the
+command. When your terminal is blocked due to the `up` command, you
+need to execute the other commands in another terminal.
 
-```python
+
+Enter the shell:
+```shell
+docker exec -ti deus bash
+```
+
+And then you can run the tests inside this shell:
+
+```shell
 python3 -m unittest discover
 ```
 

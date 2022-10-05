@@ -1,3 +1,13 @@
+# 2022-10-05:
+
+- Updated the docs & some of the test run files.
+# 2022-09-27:
+
+- Update of dependendies:
+  - Python 3.10
+  - GDAL 3
+  - pandas 1.5.0
+  - Shapely 1.8.4
 # 2022-05-03:
 
 - neptunus integration as WPS process

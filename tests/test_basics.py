@@ -323,8 +323,8 @@ class TestBasics(unittest.TestCase):
                 value_name="max_pressure",
                 # check the unit; for testing it is ok to assume that it is p
                 unit="p",
-                input_epsg_code="epsg:24877",
-                usage_epsg_code="epsg:4326",
+                input_epsg_code="24877",
+                usage_epsg_code="4326",
             )
 
         intensity_provider = intensityprovider.IntensityProvider(
@@ -332,8 +332,8 @@ class TestBasics(unittest.TestCase):
         )
 
         intensities, units = intensity_provider.get_nearest(
-            lon=-78.48187327247078,
-            lat=-0.7442986459402828,
+            lon=-78.48175253,
+            lat=-0.74438026,
         )
 
         intensity_max_pressure = intensities["max_pressure"]

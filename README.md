@@ -36,7 +36,7 @@ Multi-Risk Analysis and Information System Components for the Andes Region (http
 You can look up several documentation pages:
 
 - [Setup and installation](doc/Setup.md)
-- [Example run](doc/ExposureModel.md)
+- [Example run](doc/RunExample.md)
 - [Shakemaps](doc/EarthQuakeShakemap.md) and [Intensity files](doc/IntensityFile.md)
 - [Exposure models](doc/ExposureModel.md)
 - [Fragility functions](doc/FragilityFunctions.md)
