@@ -313,7 +313,7 @@ class TestBasics(unittest.TestCase):
         with rasterio.open(
             os.path.join(
                 current_dir,
-                "testinputs",
+                "fixtureinputs",
                 "fixedDEM_S_VEI_60mio_HYDRO_v10_EROSION_1600_0015_"
                 + "25res_4mom_25000s_MaxPressure_smaller.asc",
             )

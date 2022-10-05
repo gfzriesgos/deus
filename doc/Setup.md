@@ -30,7 +30,7 @@ docker exec -ti deus bash
 And then you can run the tests inside this shell:
 
 ```shell
-python3 -m unittest discover
+pytest
 ```
 
 All the tests should pass.

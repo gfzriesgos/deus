@@ -30,7 +30,7 @@ class TestFragility(unittest.TestCase):
         """
 
         fr_file = fragility.Fragility.from_file(
-            os.path.join(self.DIR, "testinputs", "fragility_sara.json")
+            os.path.join(self.DIR, "fixtureinputs", "fragility_sara.json")
         )
         fr_provider = fr_file.to_fragility_provider()
 
@@ -39,7 +39,7 @@ class TestFragility(unittest.TestCase):
         self.assertEqual("SARA_v1.0", schema)
 
         fr_file2 = fragility.Fragility.from_file(
-            os.path.join(self.DIR, "testinputs", "fragility_suppasri.json")
+            os.path.join(self.DIR, "fixtureinputs", "fragility_suppasri.json")
         )
         fr_provider2 = fr_file2.to_fragility_provider()
 

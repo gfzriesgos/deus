@@ -41,7 +41,7 @@ class TestRasterIntensityProvider(unittest.TestCase):
         """
         raster_file = os.path.join(
             os.path.dirname(os.path.abspath(__file__)),
-            "testinputs",
+            "fixtureinputs",
             "fixedDEM_S_VEI_60mio_HYDRO_v10_EROSION_1600_0015_25res"
             + "_4mom_25000s_MaxPressure_smaller.asc",
         )
@@ -80,7 +80,7 @@ class TestRasterIntensityProvider(unittest.TestCase):
         """Test with our tsunami dataset."""
         raster_file = os.path.join(
             os.path.dirname(os.path.abspath(__file__)),
-            "testinputs",
+            "fixtureinputs",
             "tsunami_peru_mwh.tiff",
         )
         intensity = "MWH"

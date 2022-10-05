@@ -17,7 +17,7 @@
 
 python3 deus.py \
     --merged_output_file merged_output.json \
-    testinputs/large_lima_test/intensity_lima.xml \
-    testinputs/large_lima_test/exposure_lima_blocks.json \
+    fixtureinputs/large_lima_test/intensity_lima.xml \
+    fixtureinputs/large_lima_test/exposure_lima_blocks.json \
     'SARA_v1.0' \
-    testinputs/large_lima_test/fragility_sara_lima.json
+    fixtureinputs/large_lima_test/fragility_sara_lima.json
