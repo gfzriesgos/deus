@@ -17,7 +17,7 @@
 
 python3 deus.py \
     --merged_output_file merged_output.json \
-    tests/testinputs/shakemap.xml \
-    tests/testinputs/exposure_from_assetmaster.json \
+    tests/fixtureinputs/shakemap.xml \
+    tests/fixtureinputs/exposure_from_assetmaster.json \
     'SARA_v1.0' \
-    tests/testinputs/fragility_sara.json
+    tests/fixtureinputs/fragility_sara.json

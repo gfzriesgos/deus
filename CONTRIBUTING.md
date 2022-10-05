@@ -1,4 +1,4 @@
-# Contributing to the wps-pipeline-notebook
+# Contributing to deus
 
 Please feel free to contribute to deus.
 You can fork it and adopt it as you need, but we would like to
@@ -18,14 +18,14 @@ is done actually within the master branch).
 
 
 ## Testing
-Testing is done using unittests.
-PyTest is included in the requirements.txt, but unittests are
-easier to debug.
+In the past we used unittests. However, we run them with pytest now -
+and start to transfer them to use pytest & its fixture functionaly.
 
 ## Code styling
 
 For code styling we use pep8 and pylint3.
 Make sure that your code is at least compliant with pep8.
+We use black for the automatic code formatting.
 
 There is no need to care about pylint3 warnings regarding to
 too less public methods in classes. Those are a good indicator

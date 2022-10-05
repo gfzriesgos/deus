@@ -30,7 +30,7 @@ class TestAshfall(unittest.TestCase):
         current_dir = os.path.dirname(os.path.abspath(__file__))
         input_file_name = os.path.join(
             current_dir,
-            "testinputs",
+            "fixtureinputs",
             "ashfall_shapefile",
             "E1_AF_kPa_VEI4.shp",
         )

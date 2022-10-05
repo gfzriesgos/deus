@@ -561,7 +561,9 @@ class TestFullSchemaMapping(unittest.TestCase):
         )
 
         path_expo_input = os.path.join(
-            current_dir, "testinputs", "expo_valp_bayes_after_1_deus_run.json"
+            current_dir,
+            "fixtureinputs",
+            "expo_valp_bayes_after_1_deus_run.json",
         )
         self.old_exposure = gpdexposure.read_exposure(path_expo_input)
 

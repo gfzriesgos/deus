@@ -34,7 +34,7 @@ class TestLowChange(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_shakemap = os.path.join(
             testinput_dir, "shakemap_low_changes_testcase.xml"
         )
@@ -89,7 +89,7 @@ class TestDeusCmdExecution(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_shakemap = os.path.join(
             testinput_dir, "shakemap_with_multiple_imts.xml"
         )
@@ -159,7 +159,7 @@ class TestDeusCmdExecution(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_shakemap = os.path.join(testinput_dir, "shakemap_tsunami.xml")
         test_exposure_file = os.path.join(
             testinput_dir, "exposure_from_assetmaster.json"
@@ -213,7 +213,7 @@ class TestDeusCmdExecution(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_shakemap = os.path.join(testinput_dir, "shakemap.xml")
         test_exposure_file = os.path.join(
             testinput_dir, "exposure_from_assetmaster.json"
@@ -281,7 +281,7 @@ class TestDeusCmdExecution(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_shakemap = os.path.join(testinput_dir, "shakemap_tsunami.xml")
         test_exposure_file = os.path.join(testinput_dir, "exposure_peru.json")
         test_fragility_file = os.path.join(
@@ -337,7 +337,7 @@ class TestDeusCmdExecutionInEcuador(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_shakemap = os.path.join(testinput_dir, "shakemap_lahar.xml")
         test_exposure_file = os.path.join(
             testinput_dir, "exposure_model_lahar.json"
@@ -397,7 +397,7 @@ class TestVolcanoCmdExecution(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_intensity = os.path.join(
             testinput_dir, "ashfall_shapefile", "E1_AF_kPa_VEI4.shp"
         )
@@ -463,7 +463,7 @@ class TestVolcanusAndThenDeus(unittest.TestCase):
 
         current_dir = os.path.dirname(os.path.abspath(__file__))
 
-        testinput_dir = os.path.join(current_dir, "testinputs")
+        testinput_dir = os.path.join(current_dir, "fixtureinputs")
         test_intensity = os.path.join(
             testinput_dir, "ashfall_shapefile", "E1_AF_kPa_VEI4.shp"
         )

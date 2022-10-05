@@ -17,9 +17,9 @@
 
 python3 neptunus.py \
     --merged_output_file merged_output.json \
-    testinputs/tsunami_peru_mwh.tiff \
+    fixtureinputs/tsunami_peru_mwh.tiff \
     MWH \
     m \
-    testinputs/large_lima_test/exposure_lima_blocks.json \
+    fixtureinputs/large_lima_test/exposure_lima_blocks.json \
     'SARA_v1.0' \
-    testinputs/fragility_suppasri.json
+    fixtureinputs/fragility_suppasri.json

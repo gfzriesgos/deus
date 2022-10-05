@@ -17,8 +17,8 @@
 
 python3 volcanus.py \
     --merged_output_file merged_output.json \
-    tests/testinputs/ashfall_shapefile/ashfall3.geojson \
+    tests/fixtureinputs/ashfall_shapefile/ashfall3.geojson \
     'load' \
-    tests/testinputs/exposure_latacunga.json \
+    tests/fixtureinputs/exposure_latacunga.json \
     'Torres_Corredor_et_al_2017' \
-    tests/testinputs/fragility_torres_corredor.json
+    tests/fixtureinputs/fragility_torres_corredor.json

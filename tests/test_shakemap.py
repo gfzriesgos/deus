@@ -139,7 +139,7 @@ class TestShakemap(unittest.TestCase):
 
     def test_read_ts_shakemap(self):
         shake_map_ts = shakemap.Shakemaps.from_file(
-            os.path.join(self.DIR, "testinputs", "shakemap_tsunami.xml")
+            os.path.join(self.DIR, "fixtureinputs", "shakemap_tsunami.xml")
         )
         ts_provider = shake_map_ts.to_intensity_provider()
 
@@ -158,7 +158,7 @@ class TestShakemap(unittest.TestCase):
         :return: None
         """
         shake_map_eq = shakemap.Shakemaps.from_file(
-            os.path.join(self.DIR, "testinputs", "shakemap.xml")
+            os.path.join(self.DIR, "fixtureinputs", "shakemap.xml")
         )
         eq_provider = shake_map_eq.to_intensity_provider()
 
@@ -179,7 +179,7 @@ class TestShakemap(unittest.TestCase):
         """
 
         shake_map_lahar = shakemap.Shakemaps.from_file(
-            os.path.join(self.DIR, "testinputs", "shakemap_lahar.xml")
+            os.path.join(self.DIR, "fixtureinputs", "shakemap_lahar.xml")
         )
         lh_provider = shake_map_lahar.to_intensity_provider()
 

@@ -7,23 +7,23 @@ An example run of deus you can find in the run.sh file:
 
 python3 deus.py \
     --merged_output_file merged_output.json \
-    tests/testinputs/shakemap.xml \
-    tests/testinputs/exposure_from_assetmaster.json \
+    tests/fixtureinputs/shakemap.xml \
+    tests/fixtureinputs/exposure_from_assetmaster.json \
     'SARA_v1.0' \
-    tests/testinputs/fragility_sara.json
+    tests/fixtureinputs/fragility_sara.json
   ```
 
 This script runs deus. It uses:
-- The testinputs `shakemap.xml` as intensity input.
+- The test input `shakemap.xml` as intensity input.
   This is an earthquake shakemap with an regular grid.
   You can read about [intensity files](IntensityFile.md) or 
   the [shakemap](EarthQuakeShakemap.md) in particular.
-- The testinputs `exposure_sara` file as [exposure model](ExposureModel.md) input.
+- The test input `exposure_sara` file as [exposure model](ExposureModel.md) input.
   It includes only 3 or 4 cells in chile with a bunch of buildings.
 - `SARA.0` as input schema for the exposure. This is necessary at the moment
   as there is no schema explicitly named in the exposure model.
   It is used to [map the given taxonomy to another schema](SchemaMapping.md).
-- The testinputs `fragility_sara.json` to provide the [fragility functions](FragilityFunctions.md).
+- The test input `fragility_sara.json` to provide the [fragility functions](FragilityFunctions.md).
 
 And it creates one output. We call it merged output as it combines
 three originally sepertated outputs.

@@ -32,7 +32,7 @@ gpdexposure.PARALLEL_PROCESSING = False
 schema = "SARA_v1.0"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 
-testinput_dir = os.path.join(current_dir, "testinputs", "performance")
+testinput_dir = os.path.join(current_dir, "fixtureinputs", "performance")
 test_shakemap = os.path.join(testinput_dir, "shakemap_ts.xml")
 test_exposure_file = os.path.join(testinput_dir, "exposure_so_far.json")
 test_fragility_file = os.path.join(testinput_dir, "fragility_suppasri.json")

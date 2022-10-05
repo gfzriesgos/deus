@@ -5,7 +5,7 @@ state to get damaged even more and switch into a higher damage state.
 
 ## Example file
 
-You can take a look into an [example file](../testinputs/fragility_sara.json).
+You can take a look into an [example file](../tests/fixtureinputs/fragility_sara.json).
 
 ## The most important fields
 
