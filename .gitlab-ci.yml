@@ -17,10 +17,6 @@ stages:
   - build
   - deploy
 
-variables:
-  CPLUS_INCLUDE_PATH: "/usr/include/gdal"
-  C_INCLUDE_PATH: "/usr/include/gdal"
-
 cache:
   key: "$CI_COMMIT_REF_SLUG"
   paths:
@@ -28,72 +24,66 @@ cache:
 
 .install_os_requirements: &install_os_requirements
   - DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y
-  - DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pip libgdal-dev python3-rtree
-  - pip3 install --cache-dir=.pip wheel
 
-.install_gdal_and_requirements: &install_gdal_and_requirements
-  - export GDAL_VERSION=$(gdal-config --version)
-  - sed -i -e "s@GDAL==.*@GDAL==$GDAL_VERSION@" requirements.txt
+.install_pip_requirements: &install_pip_requirements
   - pip3 install --cache-dir=.pip -r requirements.txt
-  - pip3 uninstall -y GDAL
-  - pip3 install --cache-dir=.pip GDAL==${GDAL_VERSION} --global-option=build_ext --global-option="-I/usr/include/gdal"
 
 verify_python:
-  image: python:3.7-buster
+  image: python:3.10.6-bullseye
   stage: test
   tags:
     - group
   before_script:
     - *install_os_requirements
   script:
-    - *install_gdal_and_requirements
+    - *install_pip_requirements
     - python3 -m compileall .
 
 python_codestyle:
-  image: python:3.7-buster
+  image: python:3.10.6-bullseye
   stage: test
   tags:
     - group
   before_script:
     - *install_os_requirements
   script:
-    - *install_gdal_and_requirements
+    - *install_pip_requirements
     - pip3 install --cache-dir=.pip pycodestyle
     - shopt -s globstar && pycodestyle {,**/}*.py
 
 python_pylint:
-  image: python:3.7-buster
+  image: python:3.10.6-bullseye
   stage: test
   tags:
     - group
   before_script:
     - *install_os_requirements
   script:
-    - *install_gdal_and_requirements
+    - *install_pip_requirements
     - pip3 install --cache-dir=.pip pylint
     - shopt -s globstar && pylint --fail-under=8 {,**/}*.py
 
 python_black:
-  image: python:3.7-buster
+  image: python:3.10.6-bullseye
   stage: test
   tags:
     - group
   before_script:
     - *install_os_requirements
   script:
-    - *install_gdal_and_requirements
+    - *install_pip_requirements
     - pip3 install --cache-dir=.pip black==22.3.0
     - black -l 79 --check .
 
 run_tests:
-  image: python:3.7-buster
+  image: python:3.10.6-bullseye
   stage: test
   tags:
     - group
   before_script:
     - *install_os_requirements
   script:
-    - *install_gdal_and_requirements
+    - *install_pip_requirements
     - pip3 install --cache-dir=.pip coverage codecov
     - coverage run -m unittest discover
     - codecov -t ${CODECOV_TOKEN}

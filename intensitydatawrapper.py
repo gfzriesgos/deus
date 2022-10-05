@@ -46,8 +46,29 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+from pyproj.crs.crs import CRS
 
-class GeopandasDataFrameWrapper:
+
+class CentroidMixin:
+    """Mixin to get the centroids of a geodataframe."""
+
+    def _get_centroid(self, gdf):
+        # The most common thing is that we just get points as default.
+        # In this case we just can return the points as we got them.
+        if gdf["geometry"].apply(lambda x: x.geom_type == "Point").all():
+            return gdf["geometry"]
+        if gdf.crs and gdf.crs.is_geographic:
+            # https://gis.stackexchange.com/a/401815
+            # We get a deprecated warning when we try to
+            # calculate the centroids for geographic coordinates.
+            # We can switch to Equal Area Cylindrical projection
+            # in order to get away with this warning.
+            return gdf["geometry"].to_crs("+proj=cea").centroid.to_crs(gdf.crs)
+
+        return gdf["geometry"].centroid
+
+
+class GeopandasDataFrameWrapper(CentroidMixin):
     """
     Wraps a geopandas data frame
     to support the common intensity data protocol.
@@ -69,16 +90,13 @@ class GeopandasDataFrameWrapper:
         """
         Returns a list / series / array of the x coordinates.
         """
-        return self._get_centroid().x
+        return self._get_centroid(self._gdf).x
 
     def get_list_y_coordinates(self):
         """
         Returns a list / series / array of the y coordinates.
         """
-        return self._get_centroid().y
-
-    def _get_centroid(self):
-        return self._gdf["geometry"].centroid
+        return self._get_centroid(self._gdf).y
 
     def get_data_columns(self):
         """
@@ -109,7 +127,7 @@ class GeopandasDataFrameWrapper:
         return series[unit_column]
 
 
-class GeopandasDataFrameWrapperWithColumnUnit:
+class GeopandasDataFrameWrapperWithColumnUnit(CentroidMixin):
     """
     Like the GeopandasDataFrameWrapper it
     wraps a geopandas dataframe, but
@@ -127,16 +145,13 @@ class GeopandasDataFrameWrapperWithColumnUnit:
         """
         Returns a list / series / array of the x coordinates.
         """
-        return self._get_centroid().x
+        return self._get_centroid(self._gdf).x
 
     def get_list_y_coordinates(self):
         """
         Returns a list / series / array of the y coordinates.
         """
-        return self._get_centroid().y
-
-    def _get_centroid(self):
-        return self._gdf["geometry"].centroid
+        return self._get_centroid(self._gdf).y
 
     def get_data_columns(self):
         """
@@ -179,7 +194,7 @@ class RasterDataWrapper:
         value_name,
         unit,
         input_epsg_code=None,
-        usage_epsg_code="epsg:4326",
+        usage_epsg_code="4326",
     ):
         dataframe = raster_to_dataframe(raster)
         geodataframe = gpd.GeoDataFrame(
@@ -187,8 +202,8 @@ class RasterDataWrapper:
             geometry=gpd.points_from_xy(dataframe.x, dataframe.y),
         )
         if input_epsg_code is not None:
-            geodataframe.crs = {"init": input_epsg_code}
-            geodataframe = geodataframe.to_crs({"init": usage_epsg_code})
+            geodataframe.crs = CRS.from_epsg(input_epsg_code)
+            geodataframe = geodataframe.to_crs(epsg=usage_epsg_code)
         geodataframe["value_" + value_name] = geodataframe["value"]
         geodataframe["unit_" + value_name] = unit
         self._inner_data_wrapper = GeopandasDataFrameWrapper(geodataframe)
