@@ -19,9 +19,8 @@ Module for all the common elements for deus and volcanus.
 Name comes from https://de.wikipedia.org/wiki/Tellus
 """
 
-import glob
 import json
-import os
+import pathlib
 
 import gpdexposure
 import schemamapping
@@ -53,7 +52,7 @@ class Child:
         """
         All the work is done here.
         """
-        current_dir = os.path.dirname(__file__)
+        current_dir = pathlib.Path(__file__).parent
         schema_mapper = create_schema_mapper(current_dir)
 
         result_exposure = gpdexposure.update_exposure_transitions_and_losses(
@@ -66,7 +65,7 @@ class Child:
         )
 
         write_result(
-            self.args_with_output_paths.merged_output_file,
+            pathlib.Path(self.args_with_output_paths.merged_output_file),
             result_exposure,
         )
 
@@ -76,15 +75,11 @@ def create_schema_mapper(current_dir):
     Creates and returns a schema mapper
     using local mapping files.
     """
-    pattern_to_search_for_tax_files = os.path.join(
-        current_dir, "schema_mapping_data_tax", "*.json"
-    )
-    tax_mapping_files = glob.glob(pattern_to_search_for_tax_files)
+    folder_to_search_for_tax_files = current_dir / "schema_mapping_data_tax"
+    tax_mapping_files = folder_to_search_for_tax_files.glob("*.json")
 
-    pattern_to_search_for_ds_files = os.path.join(
-        current_dir, "schema_mapping_data_ds", "*.json"
-    )
-    ds_mapping_files = glob.glob(pattern_to_search_for_ds_files)
+    folder_to_search_for_ds_files = current_dir / "schema_mapping_data_ds"
+    ds_mapping_files = folder_to_search_for_ds_files.glob("*.json")
 
     # fmt: off
     return schemamapping. \
@@ -99,6 +94,6 @@ def write_result(output_file, cells):
     """
     Write the updated exposure.
     """
-    if os.path.exists(output_file):
-        os.unlink(output_file)
+    if output_file.exists():
+        output_file.unlink()
     cells.to_file(output_file, "GeoJSON")

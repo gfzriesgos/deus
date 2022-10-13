@@ -21,7 +21,7 @@ the intensity provider for rasters.
 """
 
 import collections
-import os
+import pathlib
 import unittest
 
 import rasterintensityprovider
@@ -39,11 +39,13 @@ class TestRasterIntensityProvider(unittest.TestCase):
         Wrapps it into an intensity provider interface.
         Checks the values.
         """
-        raster_file = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)),
-            "fixtureinputs",
-            "fixedDEM_S_VEI_60mio_HYDRO_v10_EROSION_1600_0015_25res"
-            + "_4mom_25000s_MaxPressure_smaller.asc",
+        raster_file = (
+            pathlib.Path(__file__).absolute().parent
+            / "fixtureinputs"
+            / (
+                "fixedDEM_S_VEI_60mio_HYDRO_v10_EROSION_1600_0015_25res"
+                + "_4mom_25000s_MaxPressure_smaller.asc"
+            )
         )
 
         intensity = "pressure"
@@ -78,10 +80,10 @@ class TestRasterIntensityProvider(unittest.TestCase):
 
     def test_read_tsunami_data(self):
         """Test with our tsunami dataset."""
-        raster_file = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)),
-            "fixtureinputs",
-            "tsunami_peru_mwh.tiff",
+        raster_file = (
+            pathlib.Path(__file__).absolute().parent
+            / "fixtureinputs"
+            / "tsunami_peru_mwh.tiff"
         )
         intensity = "MWH"
         unit = "m"

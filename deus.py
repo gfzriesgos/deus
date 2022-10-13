@@ -21,8 +21,7 @@ Please use -h for usage.
 """
 
 import argparse
-import glob
-import os
+import pathlib
 
 import fragility
 import gpdexposure
@@ -60,9 +59,9 @@ def main():
         default="output_merged.json",
         help="Filename for the merged output from all others",
     )
-    current_dir = os.path.dirname(os.path.realpath(__file__))
-    loss_data_dir = os.path.join(current_dir, "loss_data")
-    files = glob.glob(os.path.join(loss_data_dir, "*.json"))
+    current_dir = pathlib.Path(__file__).absolute().parent
+    loss_data_dir = current_dir / "loss_data"
+    files = loss_data_dir.glob("*.json")
 
     loss_provider = loss.LossProvider.from_files(files, "USD")
 

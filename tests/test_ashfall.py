@@ -15,7 +15,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-import os
+import pathlib
 import unittest
 
 import ashfall
@@ -27,12 +27,12 @@ class TestAshfall(unittest.TestCase):
     """
 
     def test_ashfall_example_file(self):
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        input_file_name = os.path.join(
-            current_dir,
-            "fixtureinputs",
-            "ashfall_shapefile",
-            "E1_AF_kPa_VEI4.shp",
+        current_dir = pathlib.Path(__file__).absolute().parent
+        input_file_name = (
+            current_dir
+            / "fixtureinputs"
+            / "ashfall_shapefile"
+            / "E1_AF_kPa_VEI4.shp"
         )
         column = "FEB2008"
 

@@ -20,7 +20,7 @@ Unit tests for all basic functions
 """
 
 import math
-import os
+import pathlib
 import unittest
 
 import geopandas as gpd
@@ -309,13 +309,13 @@ class TestBasics(unittest.TestCase):
         """
         Test the intensity provider of the lahar data.
         """
-        current_dir = os.path.dirname(os.path.realpath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
         with rasterio.open(
-            os.path.join(
-                current_dir,
-                "fixtureinputs",
+            current_dir
+            / "fixtureinputs"
+            / (
                 "fixedDEM_S_VEI_60mio_HYDRO_v10_EROSION_1600_0015_"
-                + "25res_4mom_25000s_MaxPressure_smaller.asc",
+                + "25res_4mom_25000s_MaxPressure_smaller.asc"
             )
         ) as dataset:
             intensity_data = intensitydatawrapper.RasterDataWrapper(
