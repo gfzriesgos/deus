@@ -18,8 +18,8 @@
 """
 Test classes to run deus for performance reasons.
 """
-import os
 import datetime
+import pathlib
 import subprocess
 import unittest
 
@@ -37,37 +37,29 @@ class TestPerformance(unittest.TestCase):
         """
         schema = "SARA_v1.0"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(
-            current_dir, "fixtureinputs", "performance"
-        )
-        test_shakemap = os.path.join(testinput_dir, "shakemap_ts.xml")
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_so_far.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_suppasri.json"
-        )
+        testinput_dir = current_dir / "fixtureinputs" / "performance"
+        test_shakemap = testinput_dir / "shakemap_ts.xml"
+        test_exposure_file = testinput_dir / "exposure_so_far.json"
+        test_fragility_file = testinput_dir / "fragility_suppasri.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(
-            output_dir, "merged_ts_perf.json"
-        )
+        merged_output_filename = output_dir / "merged_ts_perf.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
-        if os.path.exists(merged_output_filename):
-            os.unlink(merged_output_filename)
+        if merged_output_filename.exists():
+            merged_output_filename.unlink()
 
         start = datetime.datetime.now()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,

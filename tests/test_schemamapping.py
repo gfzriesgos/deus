@@ -19,9 +19,8 @@
 Testcases for the schema mappings.
 """
 
-import glob
 import json
-import os
+import pathlib
 import unittest
 
 import gpdexposure
@@ -305,7 +304,6 @@ class TestSchemaMapping(unittest.TestCase):
         S2_B1 mapping is 1:1 and the mapping of D0 is 1:1
         too).
         """
-
         mapping_results = self.schema_mapper.map_schema(
             source_schema=self.source_schema,
             source_taxonomy=self.s1_b1,
@@ -333,7 +331,6 @@ class TestSchemaMapping(unittest.TestCase):
         D1 and D2.
         Every case will contain 50%.
         """
-
         mapping_results = self.schema_mapper.map_schema(
             source_schema=self.source_schema,
             source_taxonomy=self.s1_b1,
@@ -442,17 +439,14 @@ class TestSchemaMappingCoverage(unittest.TestCase):
         cover the same source taxonmies as the conversion from
         sara to suppasri.
         """
-        this_file = __file__
-        this_dir = os.path.dirname(this_file)
-        tax_mapping_dir = os.path.join(
-            this_dir, "..", "schema_mapping_data_tax"
-        )
+        this_dir = pathlib.Path(__file__).parent
+        tax_mapping_dir = this_dir.parent / "schema_mapping_data_tax"
 
-        tax_mapping_files = glob.glob(os.path.join(tax_mapping_dir, "*.json"))
+        tax_mapping_files = tax_mapping_dir.glob("*.json")
         tax_mapping_data = []
 
         for filename in tax_mapping_files:
-            with open(filename) as infile:
+            with filename.open() as infile:
                 tax_mapping_data.append(json.load(infile))
 
         sara_to_suppasri = [
@@ -506,17 +500,14 @@ class TestSchemaMappingCoverage(unittest.TestCase):
         The files to map the damage states should cover all the
         taxonomies that the taxonomy conversion file handles.
         """
-        this_file = __file__
-        this_dir = os.path.dirname(this_file)
-        tax_mapping_dir = os.path.join(
-            this_dir, "..", "schema_mapping_data_tax"
-        )
+        this_dir = pathlib.Path(__file__).parent
+        tax_mapping_dir = this_dir.parent / "schema_mapping_data_tax"
 
-        tax_mapping_files = glob.glob(os.path.join(tax_mapping_dir, "*.json"))
+        tax_mapping_files = tax_mapping_dir.glob("*.json")
         tax_mapping_data = []
 
         for filename in tax_mapping_files:
-            with open(filename) as infile:
+            with filename.open() as infile:
                 tax_mapping_data.append(json.load(infile))
 
         tax_covered_taxonomies = [
@@ -526,12 +517,12 @@ class TestSchemaMappingCoverage(unittest.TestCase):
             and x["target_schema"] == "Medina_2019"
         ][0]
 
-        ds_mapping_dir = os.path.join(this_dir, "..", "schema_mapping_data_ds")
-        ds_mapping_files = glob.glob(os.path.join(ds_mapping_dir, "*.json"))
+        ds_mapping_dir = this_dir.parent / "schema_mapping_data_ds"
+        ds_mapping_files = ds_mapping_dir.glob("*.json")
         ds_mapping_data = []
 
         for filename in ds_mapping_files:
-            with open(filename) as infile:
+            with filename.open() as infile:
                 ds_mapping_data.append(json.load(infile))
 
         ds_covered_taxonomies = set(
@@ -555,15 +546,13 @@ class TestFullSchemaMapping(unittest.TestCase):
 
     def setUp(self):
         """Set up the tests with a real world schema mapping."""
-        current_dir = os.path.dirname(__file__)
-        self.schema_mapper = tellus.create_schema_mapper(
-            os.path.join(current_dir, "..")
-        )
+        current_dir = pathlib.Path(__file__).parent
+        self.schema_mapper = tellus.create_schema_mapper(current_dir.parent)
 
-        path_expo_input = os.path.join(
-            current_dir,
-            "fixtureinputs",
-            "expo_valp_bayes_after_1_deus_run.json",
+        path_expo_input = (
+            current_dir
+            / "fixtureinputs"
+            / "expo_valp_bayes_after_1_deus_run.json"
         )
         self.old_exposure = gpdexposure.read_exposure(path_expo_input)
 

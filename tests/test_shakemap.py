@@ -15,7 +15,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-import os
+import pathlib
 import unittest
 
 import shakemap
@@ -135,11 +135,11 @@ class TestReadShakemapGridData(unittest.TestCase):
 
 
 class TestShakemap(unittest.TestCase):
-    DIR = os.path.dirname(os.path.realpath(__file__))
+    DIR = pathlib.Path(__file__).absolute().parent
 
     def test_read_ts_shakemap(self):
         shake_map_ts = shakemap.Shakemaps.from_file(
-            os.path.join(self.DIR, "fixtureinputs", "shakemap_tsunami.xml")
+            self.DIR / "fixtureinputs" / "shakemap_tsunami.xml"
         )
         ts_provider = shake_map_ts.to_intensity_provider()
 
@@ -158,7 +158,7 @@ class TestShakemap(unittest.TestCase):
         :return: None
         """
         shake_map_eq = shakemap.Shakemaps.from_file(
-            os.path.join(self.DIR, "fixtureinputs", "shakemap.xml")
+            self.DIR / "fixtureinputs" / "shakemap.xml"
         )
         eq_provider = shake_map_eq.to_intensity_provider()
 
@@ -179,7 +179,7 @@ class TestShakemap(unittest.TestCase):
         """
 
         shake_map_lahar = shakemap.Shakemaps.from_file(
-            os.path.join(self.DIR, "fixtureinputs", "shakemap_lahar.xml")
+            self.DIR / "fixtureinputs" / "shakemap_lahar.xml"
         )
         lh_provider = shake_map_lahar.to_intensity_provider()
 

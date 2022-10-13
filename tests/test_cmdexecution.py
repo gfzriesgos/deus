@@ -17,7 +17,7 @@
 """
 Test classes to run deus as a command line tool.
 """
-import os
+import pathlib
 import subprocess
 import unittest
 
@@ -32,38 +32,36 @@ class TestLowChange(unittest.TestCase):
         """Run the test case with deus."""
         schema = "SARA_v1.0"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_shakemap = os.path.join(
-            testinput_dir, "shakemap_low_changes_testcase.xml"
+        testinput_dir = current_dir / "fixtureinputs"
+        test_shakemap = testinput_dir / "shakemap_low_changes_testcase.xml"
+        test_exposure_file = (
+            testinput_dir / "exposure_low_changes_testcase.json"
         )
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_low_changes_testcase.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_low_changes_testcase.json"
+        test_fragility_file = (
+            testinput_dir / "fragility_low_changes_testcase.json"
         )
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(
-            output_dir, "merged_low_changes_testcase.json"
+        merged_output_filename = (
+            output_dir / "merged_low_changes_testcase.json"
         )
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -87,38 +85,30 @@ class TestDeusCmdExecution(unittest.TestCase):
         """
         schema = "SARA_v1.0"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_shakemap = os.path.join(
-            testinput_dir, "shakemap_with_multiple_imts.xml"
-        )
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_from_assetmaster.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_sara.json"
-        )
+        testinput_dir = current_dir / "fixtureinputs"
+        test_shakemap = testinput_dir / "shakemap_with_multiple_imts.xml"
+        test_exposure_file = testinput_dir / "exposure_from_assetmaster.json"
+        test_fragility_file = testinput_dir / "fragility_sara.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(
-            output_dir, "merged_multiple_imts.json"
-        )
+        merged_output_filename = output_dir / "merged_multiple_imts.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -157,34 +147,30 @@ class TestDeusCmdExecution(unittest.TestCase):
         """
         schema = "SARA_v1.0"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_shakemap = os.path.join(testinput_dir, "shakemap_tsunami.xml")
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_from_assetmaster.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_suppasri.json"
-        )
+        testinput_dir = current_dir / "fixtureinputs"
+        test_shakemap = testinput_dir / "shakemap_tsunami.xml"
+        test_exposure_file = testinput_dir / "exposure_from_assetmaster.json"
+        test_fragility_file = testinput_dir / "fragility_suppasri.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(output_dir, "merged_ts.json")
+        merged_output_filename = output_dir / "merged_ts.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -211,36 +197,32 @@ class TestDeusCmdExecution(unittest.TestCase):
         """
         schema = "SARA_v1.0"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_shakemap = os.path.join(testinput_dir, "shakemap.xml")
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_from_assetmaster.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_sara.json"
-        )
+        testinput_dir = current_dir / "fixtureinputs"
+        test_shakemap = testinput_dir / "shakemap.xml"
+        test_exposure_file = testinput_dir / "exposure_from_assetmaster.json"
+        test_fragility_file = testinput_dir / "fragility_sara.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(output_dir, "merged.json")
-        merged_output_filename2 = os.path.join(output_dir, "merged2.json")
+        merged_output_filename = output_dir / "merged.json"
+        merged_output_filename2 = output_dir / "merged2.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
             merged_output_filename2,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -253,7 +235,7 @@ class TestDeusCmdExecution(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename2,
                 test_shakemap,
@@ -279,34 +261,30 @@ class TestDeusCmdExecution(unittest.TestCase):
         """
         schema = "SARA_v1.0"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_shakemap = os.path.join(testinput_dir, "shakemap_tsunami.xml")
-        test_exposure_file = os.path.join(testinput_dir, "exposure_peru.json")
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_suppasri.json"
-        )
+        testinput_dir = current_dir / "fixtureinputs"
+        test_shakemap = testinput_dir / "shakemap_tsunami.xml"
+        test_exposure_file = testinput_dir / "exposure_peru.json"
+        test_fragility_file = testinput_dir / "fragility_suppasri.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(
-            output_dir, "merged_peru_suppasri.json"
-        )
+        merged_output_filename = output_dir / "merged_peru_suppasri.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -335,34 +313,30 @@ class TestDeusCmdExecutionInEcuador(unittest.TestCase):
     def test_execute_deus_in_ecuador_for_lahar(self):
         schema = "Mavrouli_et_al_2014"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_shakemap = os.path.join(testinput_dir, "shakemap_lahar.xml")
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_model_lahar.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_marvrouli.json"
-        )
+        testinput_dir = current_dir / "fixtureinputs"
+        test_shakemap = testinput_dir / "shakemap_lahar.xml"
+        test_exposure_file = testinput_dir / "exposure_model_lahar.json"
+        test_fragility_file = testinput_dir / "fragility_marvrouli.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(output_dir, "merged_lahar.json")
+        merged_output_filename = output_dir / "merged_lahar.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_shakemap,
@@ -395,39 +369,33 @@ class TestVolcanoCmdExecution(unittest.TestCase):
         """
         schema = "Torres_Corredor_et_al_2017"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_intensity = os.path.join(
-            testinput_dir, "ashfall_shapefile", "E1_AF_kPa_VEI4.shp"
+        testinput_dir = current_dir / "fixtureinputs"
+        test_intensity = (
+            testinput_dir / "ashfall_shapefile" / "E1_AF_kPa_VEI4.shp"
         )
         test_intensity_column = "FEB2008"
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_model_ashfall.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_torres.json"
-        )
+        test_exposure_file = testinput_dir / "exposure_model_ashfall.json"
+        test_fragility_file = testinput_dir / "fragility_torres.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(
-            output_dir, "merged_ecuador_torres.json"
-        )
+        merged_output_filename = output_dir / "merged_ecuador_torres.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "volcanus.py"),
+                current_dir.parent / "volcanus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_intensity,
@@ -461,48 +429,38 @@ class TestVolcanusAndThenDeus(unittest.TestCase):
         """
         schema = "Torres_Corredor_et_al_2017"
 
-        current_dir = os.path.dirname(os.path.abspath(__file__))
+        current_dir = pathlib.Path(__file__).absolute().parent
 
-        testinput_dir = os.path.join(current_dir, "fixtureinputs")
-        test_intensity = os.path.join(
-            testinput_dir, "ashfall_shapefile", "E1_AF_kPa_VEI4.shp"
+        testinput_dir = current_dir / "fixtureinputs"
+        test_intensity = (
+            testinput_dir / "ashfall_shapefile" / "E1_AF_kPa_VEI4.shp"
         )
         test_intensity_column = "FEB2008"
-        test_shakemap = os.path.join(testinput_dir, "shakemap_lahar.xml")
-        test_exposure_file = os.path.join(
-            testinput_dir, "exposure_model_ashfall.json"
-        )
-        test_fragility_file = os.path.join(
-            testinput_dir, "fragility_torres.json"
-        )
+        test_shakemap = testinput_dir / "shakemap_lahar.xml"
+        test_exposure_file = testinput_dir / "exposure_model_ashfall.json"
+        test_fragility_file = testinput_dir / "fragility_torres.json"
 
-        test_fragility_file2 = os.path.join(
-            testinput_dir, "fragility_marvrouli.json"
-        )
+        test_fragility_file2 = testinput_dir / "fragility_marvrouli.json"
 
-        output_dir = os.path.join(current_dir, "testoutputs")
+        output_dir = current_dir / "testoutputs"
 
-        merged_output_filename = os.path.join(
-            output_dir, "merged_ecuador_torres_1.json"
-        )
-        merged_output_filename2 = os.path.join(
-            output_dir, "merged_lahar_after_ash.json"
-        )
+        merged_output_filename = output_dir / "merged_ecuador_torres_1.json"
+        merged_output_filename2 = output_dir / "merged_lahar_after_ash.json"
 
-        if not os.path.exists(output_dir):
-            os.mkdir(output_dir)
+        if not output_dir.exists():
+            output_dir.mkdir()
 
         for output_filename in [
             merged_output_filename,
             merged_output_filename2,
         ]:
-            if os.path.exists(output_filename):
-                os.unlink(output_filename)
+            if output_filename.exists():
+                output_filename.unlink()
 
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "volcanus.py"),
+                current_dir.parent / "volcanus.py",
                 "--merged_output_file",
                 merged_output_filename,
                 test_intensity,
@@ -526,7 +484,7 @@ class TestVolcanusAndThenDeus(unittest.TestCase):
         subprocess.run(
             [
                 "python3",
-                os.path.join(current_dir, "..", "deus.py"),
+                current_dir.parent / "deus.py",
                 "--merged_output_file",
                 merged_output_filename2,
                 test_shakemap,

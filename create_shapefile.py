@@ -18,7 +18,7 @@
 """Script to create a shapefile out of a geojson."""
 
 import json
-import os
+import pathlib
 import sys
 
 import geopandas
@@ -250,9 +250,9 @@ def main():
     gdf.crs = {"init": "EPSG:4326"}
 
     for ending in ["shp", "cpg", "dbf", "prj", "shx"]:
-        filename = "summary." + ending
-        if os.path.exists(filename):
-            os.unlink(filename)
+        filename = pathlib.Path(f"summary.{ending}")
+        if filename.exists():
+            filename.unlink()
 
     gdf.to_file("summary.shp")
 
