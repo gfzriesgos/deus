@@ -112,7 +112,3 @@ class TestLoss(unittest.TestCase):
         """Test what happens if we use non compatible units."""
         with self.assertRaises(Exception):
             loss.combine_losses(0, "unit 1", 0, "unit 2")
-
-
-if __name__ == "__main__":
-    unittest.main()

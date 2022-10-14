@@ -521,7 +521,3 @@ class MakeFakeFunction:
 
     def __call__(self, intensity):
         return self.mean
-
-
-if __name__ == "__main__":
-    unittest.main()

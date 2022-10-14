@@ -421,7 +421,3 @@ class MockedIntensityProvider:
     def get_nearest(self, lon, lat):
         """Also a dummy implementation."""
         return {"PGA": 1}, {"PGA": "g"}
-
-
-if __name__ == "__main__":
-    unittest.main()

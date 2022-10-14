@@ -79,7 +79,3 @@ class TestPerformance(unittest.TestCase):
         time_ok_seconds = 60
 
         self.assertLess(total_seconds, time_ok_seconds)
-
-
-if __name__ == "__main__":
-    unittest.main()

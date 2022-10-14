@@ -114,7 +114,3 @@ class TestIntensity(unittest.TestCase):
         self.assertLess(intensities["PGA/1000"], 0.0011)
 
         self.assertEqual(units["PGA/1000"], "g/1000")
-
-
-if __name__ == "__main__":
-    unittest.main()

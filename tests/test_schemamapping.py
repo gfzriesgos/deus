@@ -597,7 +597,3 @@ class TestFullSchemaMapping(unittest.TestCase):
                 [x.buildings for x in mapped_exposure.values()]
             )
             self.assertAlmostEqual(sum_all_buildings_in, sum_all_buildings_out)
-
-
-if __name__ == "__main__":
-    unittest.main()
