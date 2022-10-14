@@ -510,7 +510,3 @@ def get_n_buildings_by_cell_gid(schema, exposure_file):
         buildings = sum(expo["Buildings"])
 
     return buildings_by_cell_gid
-
-
-if __name__ == "__main__":
-    unittest.main()

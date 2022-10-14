@@ -74,7 +74,3 @@ class TestReadFromShapefile(unittest.TestCase):
 
         self.assertLess(0.0049, intensities2["LOAD"])
         self.assertLess(intensities2["LOAD"], 0.0051)
-
-
-if __name__ == "__main__":
-    unittest.main()

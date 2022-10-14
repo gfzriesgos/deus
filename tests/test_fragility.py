@@ -73,7 +73,3 @@ class TestNormCdfFactory(unittest.TestCase):
         fun = fun_factory(mean, stddev)
         result = fun(intensity_value)
         self.assertAlmostEqual(result, 0.10564977366685535)
-
-
-if __name__ == "__main__":
-    unittest.main()

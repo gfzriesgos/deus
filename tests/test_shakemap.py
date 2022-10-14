@@ -190,7 +190,3 @@ class TestShakemap(unittest.TestCase):
         self.assertEqual("m/s", lh_units["MAXVELOCITY"])
         self.assertLess(3.28, lh_intensity["MAXVELOCITY"])
         self.assertLess(lh_intensity["MAXVELOCITY"], 3.30)
-
-
-if __name__ == "__main__":
-    unittest.main()

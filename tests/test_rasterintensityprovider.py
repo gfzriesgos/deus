@@ -117,7 +117,3 @@ class TestRasterIntensityProvider(unittest.TestCase):
             self.assertLess(check.value - eps, intensities[intensity])
             self.assertLess(intensities[intensity], check.value + eps)
             self.assertEqual(unit, units[intensity])
-
-
-if __name__ == "__main__":
-    unittest.main()
