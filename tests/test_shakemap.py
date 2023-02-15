@@ -190,3 +190,16 @@ class TestShakemap(unittest.TestCase):
         self.assertEqual("m/s", lh_units["MAXVELOCITY"])
         self.assertLess(3.28, lh_intensity["MAXVELOCITY"])
         self.assertLess(lh_intensity["MAXVELOCITY"], 3.30)
+
+    def test_read_resampled_shakemap(self):
+        shake_map_rs = shakemap.Shakemaps.from_file(
+            self.DIR / "fixtureinputs" / "example_out_shakemap_correlated.xml"
+        )
+        ip = shake_map_rs.to_intensity_provider()
+
+        intensity, units = ip.get_nearest(lon=-72.5, lat=-31.6416666667)
+        self.assertLess(0.249, intensity["PGA"])
+        self.assertLess(intensity["PGA"], 0.2493)
+
+        self.assertLess(0.05, intensity["MEDPGA"])
+        self.assertLess(intensity["MEDPGA"], 0.053)
