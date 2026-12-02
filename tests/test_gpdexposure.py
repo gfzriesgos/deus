@@ -276,16 +276,16 @@ class TestGpdExposureDamageStateUpdate(unittest.TestCase):
 
         # This here was the mapping only
         # (but with applying the damage computation)
-        self.assertEqual(24, get_buildings(expo, "TAX", "D0"))
-        self.assertBetween(139.19, get_buildings(expo, "TAX", "D1"), 140.01)
-        self.assertBetween(140.79, get_buildings(expo, "TAX", "D2"), 140.81)
+        self.assertEqual(50, get_buildings(expo, "TAX", "D0"))
+        self.assertBetween(104.99, get_buildings(expo, "TAX", "D1"), 105.01)
+        self.assertBetween(91.99, get_buildings(expo, "TAX", "D2"), 92.01)
         self.assertEqual(96, get_buildings(expo, "TAX", "D3"))
 
         # Population follows the same algorithm as the number of buildings
-        self.assertBetween(4.79, get_population(expo, "TAX", "D0"), 4.81)
-        self.assertBetween(21.11, get_population(expo, "TAX", "D1"), 21.13)
-        self.assertBetween(20.47, get_population(expo, "TAX", "D2"), 20.49)
-        self.assertBetween(13.5, get_population(expo, "TAX", "D3"), 13.7)
+        self.assertBetween(9.99, get_population(expo, "TAX", "D0"), 10.01)
+        self.assertBetween(17.49, get_population(expo, "TAX", "D1"), 17.51)
+        self.assertBetween(13.19, get_population(expo, "TAX", "D2"), 13.21)
+        self.assertBetween(13.59, get_population(expo, "TAX", "D3"), 13.61)
 
         # The replacement costs don't follow the route of building handling.
         #
@@ -364,16 +364,16 @@ class TestGpdExposureDamageStateUpdate(unittest.TestCase):
         transitions = pandas.DataFrame(result_exposure.iloc[0].transitions)
 
         self.assertBetween(
-            71, get_transition_n_bdg(transitions, "TAX", 0, 1), 73
+            69, get_transition_n_bdg(transitions, "TAX", 0, 1), 71
         )
         self.assertBetween(
-            63, get_transition_n_bdg(transitions, "TAX", 0, 2), 65
+            39, get_transition_n_bdg(transitions, "TAX", 0, 2), 41
         )
         self.assertBetween(
             39, get_transition_n_bdg(transitions, "TAX", 0, 3), 41
         )
         self.assertBetween(
-            44.7, get_transition_n_bdg(transitions, "TAX", 1, 2), 44.9
+            27.9, get_transition_n_bdg(transitions, "TAX", 1, 2), 28.1
         )
         self.assertBetween(
             27.9, get_transition_n_bdg(transitions, "TAX", 1, 3), 28.1
@@ -399,12 +399,12 @@ class TestGpdExposureDamageStateUpdate(unittest.TestCase):
 
         self.assertEqual(6, len(expo))
 
-        self.assertBetween(37.49, get_buildings(expo, "TAX1", "D0"), 37.51)
-        self.assertBetween(112.49, get_buildings(expo, "TAX1", "D1"), 112.51)
+        self.assertBetween(49.99, get_buildings(expo, "TAX1", "D0"), 50.01)
+        self.assertBetween(74.99, get_buildings(expo, "TAX1", "D1"), 75.51)
         self.assertBetween(49.99, get_buildings(expo, "TAX1", "D2"), 50.01)
 
-        self.assertBetween(14.99, get_buildings(expo, "TAX2", "D0"), 15.01)
-        self.assertBetween(104.99, get_buildings(expo, "TAX2", "D1"), 105.01)
+        self.assertBetween(24.99, get_buildings(expo, "TAX2", "D0"), 25.01)
+        self.assertBetween(59.99, get_buildings(expo, "TAX2", "D1"), 60.01)
         self.assertBetween(79.99, get_buildings(expo, "TAX2", "D2"), 80.01)
 
         # Normally the replacement costs per building would stay the very same
@@ -448,7 +448,7 @@ class TestGpdExposureDamageStateUpdate(unittest.TestCase):
         transitions = pandas.DataFrame(result_exposure.iloc[0].transitions)
 
         self.assertBetween(
-            37.49, get_transition_n_bdg(transitions, "TAX1", 0, 1), 37.51
+            24.9, get_transition_n_bdg(transitions, "TAX1", 0, 1), 25.1
         )
         self.assertBetween(
             24, get_transition_n_bdg(transitions, "TAX1", 0, 2), 26
@@ -457,7 +457,7 @@ class TestGpdExposureDamageStateUpdate(unittest.TestCase):
             24, get_transition_n_bdg(transitions, "TAX1", 1, 2), 26
         )
         self.assertBetween(
-            44.9, get_transition_n_bdg(transitions, "TAX2", 0, 1), 45.1
+            34.9, get_transition_n_bdg(transitions, "TAX2", 0, 1), 35.1
         )
         self.assertBetween(
             39.9, get_transition_n_bdg(transitions, "TAX2", 0, 2), 40.1

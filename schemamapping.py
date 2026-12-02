@@ -25,7 +25,6 @@ import json
 
 import pandas as pd
 
-
 CacheKey = collections.namedtuple(
     "CacheKey",
     "source_schema source_taxonomy source_damage_state target_schema",
@@ -46,7 +45,7 @@ def convert_dict_to_use_int_keys(d):
     """
     for k, v in d.items():
         k = int(k)
-        if type(v) == dict:
+        if type(v) is dict:
             v = dict(convert_dict_to_use_int_keys(v))
         yield k, v
 
@@ -179,9 +178,9 @@ class SchemaMapper:
                 target_schema=target_schema,
             )
 
-            tax_mapping_data_by_schemas[
-                source_target_schema_tuple
-            ] = conv_matrix
+            tax_mapping_data_by_schemas[source_target_schema_tuple] = (
+                conv_matrix
+            )
 
         # then to the very same for the damage state
         # schema mapping datasets

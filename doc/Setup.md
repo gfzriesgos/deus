@@ -11,10 +11,10 @@ docker-compose -f docker-compose-dev.yml build
 ```
 
 Start the container:
-
 ```shell
 docker-compose -f docker-compose-dev.yml up
 ```
+
 
 Notice: This command will block your terminal as long as the container
 runs. If you don't want that, you can add the `-d` flag at the end of the
@@ -34,5 +34,13 @@ pytest
 ```
 
 All the tests should pass.
+
+Alternative:
+
+```shell
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements_lock.txt
+```
 
 You now can go one with an [example run](RunExample.md) or read [how deus works](HowDoesItWorks.md).
