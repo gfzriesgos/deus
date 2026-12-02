@@ -26,10 +26,10 @@ cache:
   - DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y
 
 .install_pip_requirements: &install_pip_requirements
-  - pip3 install --cache-dir=.pip -r requirements.txt
+  - pip3 install --cache-dir=.pip -r requirements_lock.txt
 
 verify_python:
-  image: python:3.10.6-bullseye
+  image: python:3.14-trixie
   stage: test
   tags:
     - group
@@ -40,7 +40,7 @@ verify_python:
     - python3 -m compileall .
 
 python_codestyle:
-  image: python:3.10.6-bullseye
+  image: python:3.14-trixie
   stage: test
   tags:
     - group
@@ -52,7 +52,7 @@ python_codestyle:
     - shopt -s globstar && pycodestyle {,**/}*.py
 
 python_pylint:
-  image: python:3.10.6-bullseye
+  image: python:3.14-trixie
   stage: test
   tags:
     - group
@@ -64,7 +64,7 @@ python_pylint:
     - shopt -s globstar && pylint --fail-under=8 {,**/}*.py
 
 python_black:
-  image: python:3.10.6-bullseye
+  image: python:3.14-trixie
   stage: test
   tags:
     - group
@@ -72,11 +72,11 @@ python_black:
     - *install_os_requirements
   script:
     - *install_pip_requirements
-    - pip3 install --cache-dir=.pip black==22.3.0
+    - pip3 install --cache-dir=.pip black==26.3.1
     - black -l 79 --check .
 
 run_tests:
-  image: python:3.10.6-bullseye
+  image: python:3.14-trixie
   stage: test
   tags:
     - group

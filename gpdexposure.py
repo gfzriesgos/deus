@@ -148,7 +148,10 @@ def update_exposure_transitions_and_losses(
     # So we use the pandas apply to run our function. I'm not sure if we
     # can parallize this, but it is one of the fastest ways in python anyway.
     n_cpus = multiprocessing.cpu_count()
-    splitted_exposure = numpy.array_split(exposure, n_cpus)
+    splitted_exposure = [
+        pandas.DataFrame(x, columns=exposure.columns)
+        for x in numpy.array_split(exposure, n_cpus)
+    ]
     if PARALLEL_PROCESSING:
         with multiprocessing.Pool(n_cpus) as pool:
             dataframe = pandas.concat(
@@ -219,17 +222,20 @@ def get_updated_exposure_and_transitions(
     geometry, expo, intensity_provider, fragility_provider
 ):
     """
-    This function returns the update exposure and all of
-    the transitions that happend in this step.
+    This function returns the updated exposure and all transitions
+    based on correct probabilistic logic (using PoO derived from PoE).
     """
     # Again, we can't be sure that those columns are there.
     # We use just zeros if they are not.
+
     result_transitions = collections.defaultdict(empty_transition_values)
+
     if not any(expo_value.buildings > 0 for expo_value in expo.values()):
         # If we don't have any buildings we can't update
         # them and so we even don't need to read the intensity
         # for this cell.
         return expo, result_transitions
+
     # So now we need to check for updates in our exposure model.
     # First lets get the intensity for this cell.
     centroid = geometry.centroid
@@ -244,80 +250,81 @@ def get_updated_exposure_and_transitions(
     n_buildings_per_tax = collections.defaultdict(zero)
 
     for old_expo_key, old_expo_value in expo.items():
-        n_left = old_expo_value.buildings
-        n_pop_left = old_expo_value.population
-
-        old_damage_state = old_expo_key.damage_state
+        n_buildings = old_expo_value.buildings
+        n_population = old_expo_value.population
         taxonomy = old_expo_key.taxonomy
+        from_state = old_expo_key.damage_state
 
-        # We use the input data for calculating the weighted mean
-        # for the replacment costs per building (in case they really
-        # differ somehow, but the schemamapping makes this possible).
+        # Save cost info for later per-taxonomy assignment
         total_repl_per_tax[taxonomy] += (
-            old_expo_value.replcostbdg * old_expo_value.buildings
+            old_expo_value.replcostbdg * n_buildings
         )
-        n_buildings_per_tax[taxonomy] += old_expo_value.buildings
+        n_buildings_per_tax[taxonomy] += n_buildings
 
-        damage_states_to_care = get_sorted_damage_states(
-            fragility_provider, taxonomy, old_damage_state
+        damage_states = fragility_provider.get_damage_states_for_taxonomy(
+            taxonomy
         )
+        # Filter relevant transitions from current state upwards
+        damage_states_to_care = [
+            ds
+            for ds in damage_states
+            if ds.from_state == from_state and ds.to_state >= from_state
+        ]
+        damage_states_to_care.sort(key=sort_by_to_damage_state_desc)
 
-        for single_damage_state in damage_states_to_care:
-            probability = single_damage_state.get_probability_for_intensity(
-                intensity, units
-            )
-            expo_key = ExpoKey(taxonomy, single_damage_state.to_state)
+        # Precompute PoEs in order from highest to lowest DS
+        poe_dict = {
+            ds.to_state: ds.get_probability_for_intensity(intensity, units)
+            for ds in damage_states_to_care
+        }
 
-            # We care about both the number of buildings and the population.
-            n_buildings_in_damage_state = probability * n_left
-            n_population_in_damage_state = probability * n_pop_left
-            n_left -= n_buildings_in_damage_state
-            n_pop_left -= n_population_in_damage_state
+        # Compute PoOs using PoE differences
+        damage_state_list = sorted(poe_dict.keys(), reverse=True)
+        poo_dict = {}
+        for i, ds in enumerate(damage_state_list):
+            # It starts with the highest damage state.
+            # Here is poo the same as poe.
+            if i == 0:
+                poo_dict[ds] = poe_dict[ds]
+            else:
+                prev_ds = damage_state_list[i - 1]
+                poo_dict[ds] = poe_dict[ds] - poe_dict[prev_ds]
 
-            if n_buildings_in_damage_state > 0:
-                expo_value = result_expo[expo_key]
+        # Fill the p for staying in the current damage state.
+        if damage_state_list:
+            min_ds = min(damage_state_list)
+            poo_dict[from_state] = 1.0 - poe_dict.get(min_ds, 0)
+        else:
+            poo_dict[from_state] = 1.0
 
-                expo_value.buildings += n_buildings_in_damage_state
-                expo_value.population += n_population_in_damage_state
-
-                transition_key = TransitionKey(
-                    taxonomy,
-                    old_damage_state,
-                    single_damage_state.to_state,
-                )
-                result_transitions[
-                    transition_key
-                ].buildings += n_buildings_in_damage_state
-
-        # If we have buildings left in the given damage state, than we must
-        # add them in the n_buildings as well, but we don't need a transition.
-        if n_left > 0:
-            expo_key = ExpoKey(taxonomy, old_damage_state)
+        # Assign buildings to states
+        for to_state, poo in poo_dict.items():
+            if poo <= 0:
+                continue
+            n_bldg = n_buildings * poo
+            n_pop = n_population * poo
+            expo_key = ExpoKey(taxonomy, to_state)
             expo_value = result_expo[expo_key]
-            expo_value.buildings += n_left
-            expo_value.population += n_pop_left
+            expo_value.buildings += n_bldg
+            expo_value.population += n_pop
 
-    # Replacement costs per building; specific for the taxonomies
-    repl_per_tax = collections.defaultdict(zero)
+            if to_state != from_state:
+                transition_key = TransitionKey(taxonomy, from_state, to_state)
+                result_transitions[transition_key].buildings += n_bldg
 
-    # and update the replacement costs
-    for taxonomy in total_repl_per_tax.keys():
+    repl_per_tax = {}
+    for taxonomy in total_repl_per_tax:
         n_bdg = n_buildings_per_tax[taxonomy]
-        if n_bdg != 0:
+        if n_bdg > 0:
             repl_per_tax[taxonomy] = total_repl_per_tax[taxonomy] / n_bdg
+        else:
+            repl_per_tax[taxonomy] = 0
 
     for expo_key, expo_value in result_expo.items():
-        taxonomy = expo_key.taxonomy
-        expo_value.replcostbdg = repl_per_tax[taxonomy]
+        expo_value.replcostbdg = repl_per_tax[expo_key.taxonomy]
 
-    # We also put it into the transitions as those are used to
-    # compute the loss later.
-    for (
-        transition_key,
-        transition_value,
-    ) in result_transitions.items():
-        taxonomy = transition_key.taxonomy
-        transition_value.replcostbdg = repl_per_tax[taxonomy]
+    for transition_key, transition_value in result_transitions.items():
+        transition_value.replcostbdg = repl_per_tax[transition_key.taxonomy]
 
     return result_expo, result_transitions
 

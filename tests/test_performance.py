@@ -18,6 +18,7 @@
 """
 Test classes to run deus for performance reasons.
 """
+
 import datetime
 import pathlib
 import subprocess

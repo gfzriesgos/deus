@@ -1,3 +1,8 @@
+# 2026-12-02:
+
+- update dependencies
+- fixed probability of occuracy handling
+
 # 2022-10-05:
 
 - Updated the docs & some of the test run files.

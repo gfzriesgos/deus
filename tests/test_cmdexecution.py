@@ -17,6 +17,7 @@
 """
 Test classes to run deus as a command line tool.
 """
+
 import pathlib
 import subprocess
 import unittest

@@ -332,8 +332,7 @@ class TestBasics(unittest.TestCase):
         )
 
         intensities, units = intensity_provider.get_nearest(
-            lon=-78.48175253,
-            lat=-0.74438026,
+            lon=-78.48171158, lat=-0.74441239
         )
 
         intensity_max_pressure = intensities["max_pressure"]
